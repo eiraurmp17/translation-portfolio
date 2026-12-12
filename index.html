@@ -1,0 +1,639 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="Yijun Hsieh — Freelance Korean to Traditional Chinese translator specialising in webtoons, video subtitles and M/V lyrics. TOPIK Level 6, based in Taiwan." />
+<meta name="author" content="Yijun Hsieh" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Yijun Hsieh — Korean → Traditional Chinese Translator" />
+<meta property="og:description" content="Freelance Korean to Traditional Chinese translator specialising in webtoons, video subtitles and M/V lyrics. TOPIK Level 6, based in Taiwan." />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Yijun Hsieh — Korean → Traditional Chinese Translator" />
+<meta name="twitter:description" content="Freelance Korean to Traditional Chinese translator specialising in webtoons, video subtitles and M/V lyrics. TOPIK Level 6, based in Taiwan." />
+<link rel="icon" href="data:," />
+<title>Yijun Hsieh — Korean → Traditional Chinese Translator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f4f6f8; --surface:#ffffff; --surface-2:#eef3f7;
+    --ink:#16222e; --ink-2:#47586a; --ink-3:#71879c;
+    --line:#d9e2ea; --accent:#0e74b8; --accent-ink:#0a5c92;
+    --accent-soft:#e3f0f9; --warm:#d95f43; --warm-soft:#fbe9e3;
+    --hero-bg:#10222f; --hero-ink:#f2f7fb; --hero-ink2:#b9cddd;
+    --shadow:0 10px 30px rgba(16,34,47,.08);
+    --radius:16px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0d151d; --surface:#16222e; --surface-2:#1b2a39;
+      --ink:#e8f0f7; --ink-2:#b3c4d4; --ink-3:#8499ad;
+      --line:#2a3c4d; --accent:#4db2e8; --accent-ink:#7cc6f2;
+      --accent-soft:#17334a; --warm:#f0856a; --warm-soft:#3a241e;
+      --hero-bg:#0a1822; --hero-ink:#f2f7fb; --hero-ink2:#a9bfd2;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important} }
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Noto Sans TC","Noto Sans KR",-apple-system,"Segoe UI",sans-serif;
+    font-size:16px; line-height:1.65;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  .serif{font-family:"Source Serif 4","Noto Serif TC",Georgia,serif}
+  .ko{font-family:"Noto Sans KR","Noto Sans TC",sans-serif}
+  a{color:var(--accent-ink)}
+  button{font:inherit; cursor:pointer; min-height:2.25rem}
+  .wrap{max-width:1080px; margin:0 auto; padding:0 20px}
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    position:sticky; top:0; z-index:50;
+    background:color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar-in{display:flex; align-items:center; gap:14px; min-height:56px; flex-wrap:wrap; padding-top:6px; padding-bottom:6px}
+  .brand{font-weight:700; letter-spacing:.02em; color:var(--ink); text-decoration:none; display:flex; align-items:center; gap:10px; min-height:36px}
+  .brand .mark{
+    width:32px;height:32px;border-radius:9px;background:var(--hero-bg);color:#fff;
+    display:grid;place-items:center;font-size:15px;font-weight:700;flex:none;
+  }
+  @media (prefers-color-scheme: dark){ .brand .mark{background:var(--accent); color:#0a1822} }
+  .nav{margin-left:auto; display:flex; gap:2px; flex-wrap:wrap}
+  .nav a{
+    color:var(--ink-2); text-decoration:none; font-size:14px; font-weight:500;
+    padding:8px 10px; border-radius:8px; min-height:36px; display:inline-flex; align-items:center;
+  }
+  .nav a:hover{background:var(--surface-2); color:var(--ink)}
+
+  /* ---------- hero ---------- */
+  .hero{background:var(--hero-bg); color:var(--hero-ink); overflow:hidden; position:relative}
+    position:absolute; right:3%; top:50%; transform:translateY(-52%);
+    font-family:"Noto Serif TC",serif; font-weight:700; line-height:1.12; text-align:center;
+    font-size:clamp(84px,15vw,168px); color:rgba(255,255,255,.055);
+    pointer-events:none; user-select:none;
+  }
+  .hero-in{position:relative; padding:118px 0 56px; max-width:760px}
+  .hero .pair{
+    display:inline-flex; align-items:center; gap:10px; flex-wrap:wrap;
+    font-size:14px; font-weight:600; letter-spacing:.06em; color:var(--hero-ink2);
+    border:1px solid rgba(255,255,255,.25); border-radius:999px; padding:6px 14px; margin:0 0 22px;
+  }
+  .hero .pair .arrow{color:#f0856a}
+  .hero h1{
+    font-family:"Source Serif 4","Noto Serif TC",Georgia,serif;
+    font-size:clamp(42px,8vw,72px); line-height:1.05; margin:0 0 6px; font-weight:700;
+  }
+  .hero .role{font-size:clamp(19px,3.4vw,25px); font-weight:600; color:#9fd2f2; margin:0 0 18px}
+  .hero .lede{color:var(--hero-ink2); font-size:17px; max-width:640px; margin:0 0 28px}
+  .hero-actions{display:flex; gap:12px; flex-wrap:wrap; margin-bottom:34px}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px; min-height:44px;
+    padding:10px 20px; border-radius:999px; font-weight:600; font-size:15px;
+    text-decoration:none; border:1px solid transparent; transition:transform .15s ease, background .15s ease;
+  }
+  .btn:active{transform:scale(.98)}
+  .btn-primary{background:var(--accent); color:#fff}
+  .btn-primary:hover{background:var(--accent-ink)}
+  @media (prefers-color-scheme: dark){ .btn-primary{color:#0a1822} .btn-primary:hover{background:#7cc6f2} }
+  .btn-ghost{background:transparent; color:var(--hero-ink); border-color:rgba(255,255,255,.4)}
+  .btn-ghost:hover{border-color:#fff}
+  .btn-outline{background:var(--surface); color:var(--ink); border-color:var(--line)}
+  .btn-outline:hover{border-color:var(--accent); color:var(--accent-ink)}
+  .hero-stats{display:grid; grid-template-columns:repeat(4,auto); justify-content:start; gap:18px 0; border-top:1px solid rgba(255,255,255,.16); padding-top:22px}
+  .hstat{padding-right:26px; margin-right:26px; border-right:1px solid rgba(255,255,255,.16)}
+  .hstat:last-child{border-right:none; margin-right:0; padding-right:0}
+  .hstat b{display:block; font-family:"Source Serif 4",Georgia,serif; font-size:30px; line-height:1.1}
+  .hstat span{font-size:13px; color:var(--hero-ink2)}
+  @media (max-width:640px){
+    .hero-stats{grid-template-columns:1fr 1fr}
+    .hstat{padding-right:16px;margin-right:16px}
+    .hstat:nth-child(2){border-right:none;margin-right:0;padding-right:0}
+    .hstat b{font-size:24px} .hero-in{padding:94px 0 38px}
+    .hero .pair{font-size:13px; letter-spacing:.03em; border-radius:18px}
+    .topbar-in{gap:2px 10px}
+    .nav{margin-left:0}
+    .nav a{padding:6px 8px; font-size:13.5px}
+  }
+
+  /* ---------- sections ---------- */
+  section{padding:56px 0 8px}
+  .sec-head{margin-bottom:26px}
+  .sec-head h2{
+    font-family:"Source Serif 4","Noto Serif TC",Georgia,serif;
+    font-size:clamp(27px,4.6vw,36px); margin:0 0 6px; line-height:1.2;
+  }
+  .sec-head h2 .zh{font-family:"Noto Serif TC",serif; font-size:.62em; color:var(--accent-ink); margin-left:10px; white-space:nowrap}
+  .sec-head p{color:var(--ink-2); margin:0; max-width:680px}
+
+  /* specialties */
+  .spec-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
+  @media (max-width:820px){ .spec-grid{grid-template-columns:1fr} }
+  .spec{
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+    padding:24px; box-shadow:var(--shadow);
+  }
+  .spec .glyph{
+    font-family:"Noto Serif TC",serif; font-size:30px; font-weight:700; line-height:1;
+    width:54px;height:54px;border-radius:14px; display:grid; place-items:center; margin-bottom:16px;
+    background:var(--accent-soft); color:var(--accent-ink);
+  }
+  .spec:nth-child(2) .glyph{background:var(--warm-soft); color:var(--warm)}
+  .spec h3{margin:0 0 8px; font-size:18px}
+  .spec h3 .zh{color:var(--ink-3); font-weight:500; font-size:14px; margin-left:6px}
+  .spec p{margin:0; color:var(--ink-2); font-size:15px}
+  .spec ul{margin:14px 0 0; padding:0; list-style:none; display:flex; flex-wrap:wrap; gap:6px}
+  .spec li{font-size:13px; background:var(--surface-2); border:1px solid var(--line); border-radius:999px; padding:3px 11px; color:var(--ink-2)}
+
+  /* samples */
+  .filters{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:20px}
+  .chip{
+    border:1px solid var(--line); background:var(--surface); color:var(--ink-2);
+    border-radius:999px; padding:8px 16px; font-size:14px; font-weight:600; min-height:40px;
+    transition:background .15s ease,color .15s ease,border-color .15s ease;
+  }
+  .chip:hover{border-color:var(--accent); color:var(--accent-ink)}
+  .chip[aria-pressed="true"]{background:var(--hero-bg); color:#fff; border-color:var(--hero-bg)}
+  @media (prefers-color-scheme: dark){ .chip[aria-pressed="true"]{background:var(--accent); color:#0a1822; border-color:var(--accent)} }
+  .sample-card{
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+    box-shadow:var(--shadow); overflow:hidden; margin-bottom:22px;
+  }
+  .sample-head{padding:22px 24px 4px; display:flex; align-items:baseline; gap:12px; flex-wrap:wrap}
+  .sample-head h3{margin:0; font-size:20px}
+  .sample-head h3 .zh{font-family:"Noto Serif TC",serif; color:var(--accent-ink); margin-left:8px}
+  .sample-head .kind{font-size:12.5px; font-weight:700; letter-spacing:.07em; text-transform:uppercase; color:var(--warm)}
+  .sample-note{padding:0 24px; margin:6px 0 0; color:var(--ink-2); font-size:14.5px}
+  .col-heads{
+    display:grid; grid-template-columns:1fr 1fr; gap:0; margin-top:18px;
+    border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+    background:var(--surface-2); font-size:12.5px; font-weight:700; letter-spacing:.07em; text-transform:uppercase; color:var(--ink-3);
+  }
+  .col-heads div{padding:9px 24px}
+  .col-heads div:last-child{border-left:1px solid var(--line); color:var(--accent-ink)}
+  .pair-row{display:grid; grid-template-columns:1fr 1fr; border-bottom:1px solid var(--line)}
+  .pair-row:last-of-type{border-bottom:none}
+  .pair-row .src{padding:13px 24px; color:var(--ink-2); font-size:15px}
+  .pair-row .tgt{padding:13px 24px; border-left:1px solid var(--line); color:var(--ink); font-size:15px; font-weight:500}
+  .pair-row:nth-child(even){background:color-mix(in srgb, var(--surface-2) 55%, transparent)}
+  .pair-row.hidden-row{display:none}
+  .sample-foot{padding:14px 24px 18px; border-top:1px solid var(--line); display:flex; align-items:center; gap:14px; flex-wrap:wrap}
+  .toggle-btn{
+    background:none; border:1px solid var(--line); border-radius:999px; padding:8px 18px;
+    font-weight:600; font-size:14px; color:var(--accent-ink); min-height:40px;
+  }
+  .toggle-btn:hover{border-color:var(--accent)}
+  .row-count{font-size:13px; color:var(--ink-3)}
+  @media (max-width:640px){
+    .col-heads{display:none}
+    .pair-row{grid-template-columns:1fr; padding:6px 0}
+    .pair-row .src{padding:10px 18px 2px; font-size:14.5px}
+    .pair-row .src::before{content:"한국어 · "; font-size:11px; font-weight:700; letter-spacing:.05em; color:var(--ink-3); text-transform:uppercase}
+    .pair-row .tgt{padding:2px 18px 12px; border-left:none}
+    .pair-row .tgt::before{content:"繁中 · "; font-size:11px; font-weight:700; letter-spacing:.05em; color:var(--accent-ink)}
+    .sample-head,.sample-note{padding-left:18px;padding-right:18px}
+    .sample-foot{padding-left:18px;padding-right:18px}
+  }
+
+  /* experience */
+  .timeline{position:relative; margin:0; padding:0; list-style:none}
+  .timeline::before{content:""; position:absolute; left:7px; top:8px; bottom:8px; width:2px; background:var(--line)}
+  .timeline li{position:relative; padding:0 0 26px 36px}
+  .timeline li:last-child{padding-bottom:4px}
+  .timeline li::before{
+    content:""; position:absolute; left:0; top:7px; width:16px; height:16px; border-radius:50%;
+    background:var(--surface); border:3px solid var(--accent);
+  }
+  .timeline .when{font-size:13px; font-weight:700; letter-spacing:.05em; color:var(--accent-ink); text-transform:uppercase}
+  .timeline h3{margin:2px 0 4px; font-size:17.5px}
+  .timeline h3 .org{color:var(--ink)}
+  .timeline p{margin:0; color:var(--ink-2); font-size:15px; max-width:720px}
+  .titles{margin-top:10px; display:flex; flex-wrap:wrap; gap:6px}
+  .titles span{font-size:13.5px; background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:4px 10px; color:var(--ink-2)}
+
+  /* about / languages */
+  .about-grid{display:grid; grid-template-columns:1.4fr 1fr; gap:16px}
+  @media (max-width:820px){ .about-grid{grid-template-columns:1fr} }
+  .panel{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:24px; box-shadow:var(--shadow)}
+  .panel h3{margin:0 0 12px; font-size:17px}
+  .panel p{margin:0 0 12px; color:var(--ink-2); font-size:15px}
+  .panel p:last-child{margin-bottom:0}
+  .lang-row{display:flex; justify-content:space-between; gap:14px; padding:10px 0; border-bottom:1px solid var(--line); font-size:15px}
+  .lang-row:last-child{border-bottom:none; padding-bottom:2px}
+  .lang-row b{font-weight:600}
+  .lang-row span{color:var(--accent-ink); font-weight:600; text-align:right}
+
+  /* contact */
+  .contact{
+    background:var(--hero-bg); color:var(--hero-ink); border-radius:22px;
+    padding:clamp(28px,5vw,48px); margin:56px 0 0; position:relative; overflow:hidden;
+  }
+  .contact h2{font-family:"Source Serif 4","Noto Serif TC",Georgia,serif; font-size:clamp(26px,4.6vw,36px); margin:0 0 10px}
+  .contact p{color:var(--hero-ink2); margin:0 0 26px; max-width:600px}
+  .contact-actions{display:flex; gap:12px; flex-wrap:wrap}
+  .contact .mail-line{margin-top:22px; font-size:15px; color:var(--hero-ink2); display:flex; gap:12px; align-items:center; flex-wrap:wrap}
+  .contact .mail-line a{color:#9fd2f2; font-weight:600; text-decoration:none; padding:6px 0; min-height:36px; display:inline-flex; align-items:center}
+  .copy-btn{
+    background:rgba(255,255,255,.1); color:var(--hero-ink); border:1px solid rgba(255,255,255,.35);
+    border-radius:999px; padding:7px 16px; font-size:13.5px; font-weight:600; min-height:36px;
+  }
+  .copy-btn:hover{border-color:#fff}
+  footer{padding:34px 0 44px; color:var(--ink-3); font-size:13.5px; display:flex; gap:10px; flex-wrap:wrap; justify-content:space-between}
+  footer a{color:var(--ink-2); text-decoration:none; padding:6px 0; min-height:32px; display:inline-flex; align-items:center}
+  @media print{ .topbar,.filters,.toggle-btn,.copy-btn{display:none} .pair-row.hidden-row{display:grid} }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#top"><span class="mark" aria-hidden="true">譯</span> Yijun Hsieh</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#specialties">Specialties</a>
+      <a href="#samples">Samples</a>
+      <a href="#experience">Experience</a>
+      
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-in">
+      <h1>Yijun Hsieh</h1>
+      <p class="role">Freelance Korean–Traditional Chinese Translator</p>
+      <p class="lede">Native Traditional Chinese speaker based in Taiwan, providing Korean ↔ Traditional Chinese translation — preserving meaning, tone, atmosphere and cultural nuance, within project guidelines and deadlines.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="mailto:eiraurmp17@gmail.com">✉&nbsp; eiraurmp17@gmail.com</a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/yijun-h-4707a72b4/" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="btn btn-ghost" href="#samples">View samples</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hstat"><b>TOPIK 6</b><span>Korean proficiency</span></div>
+        <div class="hstat"><b>20+</b><span>webtoon titles</span></div>
+        <div class="hstat"><b>Taiwan</b><span>UTC+8</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <section id="specialties">
+    <div class="sec-head">
+      <h2>Specialties<span class="zh">專業領域</span></h2>
+      <p>Three content types, one goal: Korean stories that read and sound natural in Traditional Chinese.</p>
+    </div>
+    <div class="spec-grid">
+      <article class="spec">
+        <div class="glyph" aria-hidden="true">影</div>
+        <h3>Video Subtitles<span class="zh">影片字幕</span></h3>
+        <p>Dramas, variety shows and online video — subtitles that convey the original meaning, cultural background and speakers' intentions in language suited to Taiwanese viewers.</p>
+        <ul><li>Entertainment 綜藝</li><li>Art &amp; Culture 文化藝術</li><li>Cooking 料理</li><li>Aesthetic Medicine 美容醫學</li></ul>
+      </article>
+      <article class="spec">
+        <div class="glyph" aria-hidden="true">漫</div>
+        <h3>Webtoons &amp; Comics<span class="zh">網漫</span></h3>
+        <p>More than 20 webtoon titles translated, including work on the KakaoPage platform, keeping each work's atmosphere, character voice and genre conventions intact — from fantasy to historical martial-arts drama.</p>
+        <ul><li>Fantasy 奇幻</li><li>Mudang / Martial Arts 武俠</li><li>Romance</li><li>Dialogue &amp; narration</li></ul>
+      </article>
+      <article class="spec">
+        <div class="glyph" aria-hidden="true">歌</div>
+        <h3>M/V &amp; Lyrics<span class="zh">音樂錄影帶</span></h3>
+        <p>Song lyrics and music-video subtitles that carry the emotion and imagery of the original, line by line, without losing the rhythm of the words.</p>
+        <ul><li>K-pop M/V</li><li>Lyric translation</li><li>On-screen captions</li></ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="samples">
+    <div class="sec-head">
+      <h2>Translation Samples<span class="zh">翻譯範例</span></h2>
+      <p>Side-by-side excerpts from the portfolio — Korean source on the left, Traditional Chinese translation on the right. Pick a category, or browse them all.</p>
+    </div>
+    <div class="filters" id="filters" role="group" aria-label="Filter samples by category"></div>
+    <div id="sampleList"></div>
+  </section>
+
+  <section id="experience">
+    <div class="sec-head">
+      <h2>Experience<span class="zh">工作經歷</span></h2>
+      <p>Freelance and in-house roles across subtitling, webtoons, e-commerce and customer support.</p>
+    </div>
+    <ol class="timeline">
+      <li>
+        <div class="when">May 2025 – Present</div>
+        <h3><span class="org">Voithru Co. Ltd.</span> — Freelance Korean–Chinese Subtitle Translator</h3>
+        <p>Translating Korean video content into Traditional Chinese subtitles that accurately convey the original meaning in natural language suited to Taiwanese viewers.</p>
+      </li>
+      <li>
+        <div class="when">Mar 2025 – Jun 2025</div>
+        <h3><span class="org">Eason Sourcing International Co., Ltd.</span> — Korean Customer Support Specialist</h3>
+        <p>Online customer support in Korean and Chinese for Asian-market and overseas e-commerce enquiries.</p>
+      </li>
+      <li>
+        <div class="when">Aug 2024 – Jun 2025</div>
+        <h3><span class="org">Starwatcher Publishing Ltd.</span> — Freelance Korean–Chinese Webtoon Translator</h3>
+        <p>Translated Korean webtoons into Traditional Chinese, preserving the atmosphere and style of the original works, including:</p>
+        <div class="titles"><span class="ko">도깨비도 숲에서 모인다 Vol. 1</span><span class="ko">도깨비도 숲에서 모인다 Vol. 2</span></div>
+      </li>
+      <li>
+        <div class="when">Oct 2021 – Dec 2024</div>
+        <h3><span class="org">Kiwi Vine, Inc.</span> — Freelance Korean–Chinese Webtoon Translator</h3>
+        <p>Translated more than 20 webtoon titles on the KakaoPage platform into Traditional Chinese. Selected titles (full list available on request):</p>
+        <div class="titles">
+          <span class="ko">그래서 나는 폐태자와 결혼했다</span>
+          <span class="ko">남주를 꼬시려던 건 아니었습니다</span>
+          <span class="ko">당신의 후회는 받지 않겠습니다</span>
+          <span class="ko">목표는 금수저로 무병장수하기입니다</span>
+          <span class="ko">무당기협</span>
+          <span class="ko">악녀의 딸로 태어났다</span>
+          <span class="ko">계모인데, 딸이 너무 귀여워</span>
+          <span class="ko">주인공의 구원자가 될 운명입니다</span>
+          <span class="ko">이혼한 악녀는 케이크를 굽는다</span>
+          <span class="ko">폭군에게는 악녀가 어울린다</span>
+        </div>
+      </li>
+      <li>
+        <div class="when">Dec 2022 – Mar 2023</div>
+        <h3><span class="org">Coupang, Inc.</span> — Part-time Korean–Chinese Translator</h3>
+        <p>Translated and reviewed labels and product information for Korean imported products into clear Traditional Chinese for consumers.</p>
+      </li>
+      <li>
+        <div class="when">Feb 2020 – Jun 2021</div>
+        <h3><span class="org">Iyuno, Inc.</span> — Freelance Korean–Chinese Subtitle Translator</h3>
+        <p>Translated dramas, variety shows and other video content into Traditional Chinese subtitles, conveying cultural background and speakers' intentions accurately.</p>
+      </li>
+    </ol>
+  </section>
+
+  <div class="contact" id="contact">
+    <h2>Let's work together<span style="font-family:'Noto Serif TC',serif;font-size:.6em;color:#9fd2f2;margin-left:10px">聯絡我</span></h2>
+    <p>Looking for a Korean ↔ Traditional Chinese translator? I'd be glad to discuss your project, rates and timeline.</p>
+    <div class="contact-actions">
+      <a class="btn btn-primary" href="mailto:eiraurmp17@gmail.com">✉&nbsp; Send an email</a>
+      <a class="btn btn-ghost" href="https://www.linkedin.com/in/yijun-h-4707a72b4/" target="_blank" rel="noopener">Connect on LinkedIn ↗</a>
+    </div>
+    <div class="mail-line">
+      <a href="mailto:eiraurmp17@gmail.com">eiraurmp17@gmail.com</a>
+      <button class="copy-btn" id="copyEmail" type="button">Copy email</button>
+      <span id="copyMsg" role="status" aria-live="polite"></span>
+    </div>
+  </div>
+
+  <footer>
+    <span>© Yijun Hsieh · Korean → Traditional Chinese Translation · Taiwan</span>
+    <span><a href="mailto:eiraurmp17@gmail.com">eiraurmp17@gmail.com</a> · <a href="https://www.linkedin.com/in/yijun-h-4707a72b4/" target="_blank" rel="noopener">LinkedIn</a></span>
+  </footer>
+
+</main>
+
+<script>
+var SAMPLES = [
+  {
+    id:"entertainment", kind:"Video Translation", title:"Entertainment Program", zh:"綜藝類",
+    note:"Variety-show subtitles and on-screen captions — keeping the jokes, nicknames and timing that make the scene funny.",
+    rows:[
+      ["[막냉쓰 / 누가 봐도 애장품 주인]","[一看就知道是忙內的珍藏品]"],
+      ["[하민's 애장품 / 바디워시]","[河玟的珍藏品 / 沐浴乳]"],
+      ["[킁카민] 제가 향에 대해","[嗅覺靈玟] 我本來"],
+      ["많이 좋아하는 것도 있고","就很喜歡香味"],
+      ["멤버들끼리 놀러 갈 때도 항상","每次跟成員們出去玩"],
+      ["샤워용품을","他們也都是"],
+      ["제 거 쓰거든요 멤버들이","用我的沐浴用品"],
+      ["[믿고 쓰는 하민 Pick!]","[河玟的選品值得信賴！]"],
+      ["[향기템을 좋아하는 플레이브]","[香味控 PLAVE]"],
+      ["[아스텔룸의 5킹카]","[Asterum的五名Queencard]"],
+      ["[미모로 무마해보려는데...]","[試圖靠美貌矇混過去...]"],
+      ["그만해앳","夠了啦！"],
+      ["[죽을 죄를 지었습니다 선배님]","[我罪該萬死 前輩們]"],
+      ["[여섯 번째 랜덤음악은?]","[第六首隨機音樂是？]"],
+      ["밤비!","斑比！"],
+      ["야! 우리 노래인데 못 맞추냐","傻眼！我們的歌還猜不到哦"],
+      ["야 이거는 주워먹기야!","欸這根本是送分題！"],
+      ["주워먹기라뇨!","什麼送分題！"],
+      ["이건 다 알아 여기 있는 사람","這首大家都知道好嗎"],
+      ["아니 나는!","怪我囉！"],
+      ["제가 순발력이 빠른데 어떻게 해요","誰叫我反應比較快"]
+    ]
+  },
+  {
+    id:"culture", kind:"Video Translation", title:"Art & Culture", zh:"文化藝術類",
+    note:"Documentary narration on Seoul's Myeongdong and its historic bank buildings — formal register, accurate historical terms.",
+    rows:[
+      ["1935년에 지어진 옛 조선 저축은행 본점 건물입니다.","1935年建成的「舊朝鮮儲蓄銀行本店」"],
+      ["90년의 세월.","90年歲月流逝"],
+      ["그 사이 한국 전쟁의 포화를 겪어야 했었음에도","即使歷經韓戰的炮火"],
+      ["우리나라의 단단한 화강석으로 마감한 이 건축물은","由韓國堅固的花崗岩打造而成的這棟建築"],
+      ["준공 당시의 모습을 여전히 간직하고 있습니다.","依舊保存著落成時的樣貌"],
+      ["그 위험이 대단하죠.","相當令人敬畏吧？"],
+      ["은행으로 쓰인 이 건축물은","被用作銀行的這棟建築"],
+      ["명동이 서울에 얼굴로 자리하게 된","也是明洞成為首爾門面的"],
+      ["역사의 증인이기도 합니다.","歷史見證者"],
+      ["조선 시대 때 “명례방”이라 불렸던 이곳은","在朝鮮時代 這裡被稱為「明禮坊」"],
+      ["선비들이 살던 주택가였답니다.","當時是士人的住宅區"],
+      ["그런데 1880년대에 들어","但到了1880年代"],
+      ["일본인들이 이곳에 자리를 잡으면서","日本人在此定居"],
+      ["명동은 상업과 금융의 중심지로 탈바꿈합니다.","明洞也蛻變為商業與金融中心"],
+      ["우리나라의 화폐를 만들어내는 중앙 은행이죠.","這就是製造韓幣的中央銀行"],
+      ["바로 한국은행.","「韓國銀行」"],
+      ["다소 위약감마저 드는","這棟略帶壓迫感"],
+      ["르네상스 양식의 이국적인 건축물은","採用文藝復興樣式 帶著異國風情的建築"],
+      ["일본인이 1912년","是日本人在1912年"],
+      ["조선은행 본점으로 준공한 건축물이라고 합니다.","建成的「朝鮮銀行本店」"],
+      ["현재는 화폐 박물관으로 사용하고 있죠.","現在則被用作貨幣博物館"]
+    ]
+  },
+  {
+    id:"cooking", kind:"Video Translation", title:"Cooking Program", zh:"料理類",
+    note:"A kimchi-jjigae cooking segment — natural, conversational instructions a home cook can follow along with.",
+    rows:[
+      ["김치찌개 할 때 고기를 복잖아요","煮辛奇湯的時候 通常會先把肉炒一下對吧"],
+      ["복는 이유는 뭐냐면 볶으면 고기가 훨씬 육즙이 잘 나오기도 하지만","那為什麼要炒呢？炒過之後 肉汁更能釋放出來"],
+      ["이 열을 가해서 그 열 때문에 고기 사이에 있는 지방이 녹아 나오게 하는 거예요","透過加熱 也能讓肉裡的油脂融出來"],
+      ["그 지방이 녹아 나와서 찌개가 같이 되면 그게 맛있어요","油脂融進湯裡就會變得更好喝"],
+      ["못 끓이면 맛이 없지만","辛奇湯如果沒煮好會不好吃"],
+      ["잘 끓인 김치찌개는","但只要煮得好"],
+      ["오늘 끓여서 그 다음날 다시 데워먹으면 더 맛있잖아요","當天煮的辛奇湯 隔天再加熱會更好吃對吧"],
+      ["그거는 데우는 사이에","那就是因為在加熱的過程中"],
+      ["그 지방의 충분히 녹아나서 맛있는 거예요","油脂充分融進湯裡 讓味道更濃郁"],
+      ["자 지금 끓어올라 그래요","現在開始要滾了"],
+      ["끓어오르면 불을 줄일 건데 잘 보세요","滾了之後要轉小火 看好喔"],
+      ["아까 물 양을 잘 기억해 두시고","記住剛才加的水量"],
+      ["이따 봐서 물이 줄어들면 물을 보충해 줄 거에요","待會水變少的話 就要補水進去"],
+      ["김치 넣기 전에 양념하기 전에","在加辛奇和醬料之前"],
+      ["물을 딱 보고 보충할 거에요 아셨죠","先檢查一下水量 有需要就補水 知道了吧？"],
+      ["다른걸 김치는 잘게 잘게 썰어주면 되고 이것만 썰어 넣으면 되잖아요","然後把辛奇切小塊一點 再把這個切好加進去"]
+    ]
+  },
+  {
+    id:"medicine", kind:"Video Translation", title:"Aesthetic Medicine", zh:"美容醫學",
+    note:"Aesthetic-medicine content — precise terminology for treatments, plus the required safety disclaimers.",
+    rows:[
+      ["그리고 이런 고주파 레이저들은","還有這種射頻雷射"],
+      ["확실히 볼살이 없고 탄력이 없고","對於臉頰脂肪少 缺乏彈性"],
+      ["잔주름 개선에 효과가 있기 때문에","以及改善細紋特別有效"],
+      ["그런 분들이 고민인 분들이 받으시면 너무 좋을 것 같습니 다","如果你有這類困擾會非常適合"],
+      ["근데 사실은 개인적 의견으로는","不過以我個人的看法"],
+      ["이런 고주파 계열은 얼굴 전체를 한번 받으시는 게 사실 좋 긴 해요","這種射頻療程其實一次做全臉效果會比較好"],
+      ["처음에 샷 수는 예열이라고 해서","一開始打的那幾發是預熱"],
+      ["피부의 온도를 올리는 데 쓰이는 샷 수거든요","目的是提升皮膚的溫度"],
+      ["그래서 이왕이면 그 이후에 샷 수의 유효 샷 수를 내가 많이 가져가고","所以為了打到更多有效的發數"],
+      ["많은 효과를 누리기 위해서는","獲得更顯著的效果"],
+      ["가능하시면 자주 안 받으시더라도 300샷보다는","即使不常做 比起只打300發"],
+      ["600샷이 오히려 효용 가치라든지","我建議打600發會比較划算"],
+      ["효율이 좋은 편이에요","也比較有效率"],
+      ["[멍, 부기 등의 부작용이 있을 수 있으므로 숙련된 전문가 에게 시술을 받으세요]","[可能出現瘀青 腫脹等副作用 請務必由專業醫師操作]"],
+      ["[모든 시술의 효과와 통증은 개인차가 있을 수 있습니다]","[所有療程的效果與疼痛程度皆因人而異]"]
+    ]
+  },
+  {
+    id:"mv", kind:"M/V Translation", title:"KickFlip “반창고 (Band-Aid)” M/V", zh:"歌詞翻譯",
+    note:"Lyric translation for KickFlip's “Band-Aid” music video — preserving the imagery of wounds, scars and healing.",
+    rows:[
+      ["모든 게 다 서툴렀지 처음이었기에","一切都很生疏 畢竟是第一次"],
+      ["But what do I know? You left me alone without sayin' goodbye","但我又懂什麼呢？你丟下我一個人 一句道別都沒說"],
+      ["상처 따윈 곧 나을 거라 믿었어","我相信傷口終將癒合"],
+      ["Yeah, band-aid 하나면 되니까","Yeah, 只需一片Band-Aid就足夠"],
+      ["사실은 말야 마음이 아직도 아파서 (아파, oh)","但其實 我的心仍在隱隱作痛"],
+      ["시간이 지날수록 덧나기만 하는 걸 (Ayy)","隨著時間流逝 反而愈加惡化"],
+      ["아무렇지 않게 널 잊는 게 안돼","我無法毫不在意地將你忘卻"],
+      ["Where are you now? 되돌리고 싶어 난","你現在身在何處 我好想回到從前"],
+      ["Anything that you wanted","你想要的所有"],
+      ["Everything that you wanted","你渴望的一切"],
+      ["여전히 여전히","依然 依然"],
+      ["깊은 Cuts and bruises","使我遍體鱗傷"],
+      ["너와의 추억들이","與你共度的回憶"],
+      ["흉터로 남아 아직","如今都化作傷疤"],
+      ["Hurting me hurting me","仍在刺痛著我 仍在折磨著我"],
+      ["텅빈네 자리는 Full of pain","你離開後留下的空位 如今只剩下痛楚"],
+      ["When I realized, it was way too late","當我終於察覺 一切早已太遲"],
+      ["아무 일도 없던 것처럼 돌아와 줄래","你能不能回到我身邊 假裝什麼都沒發生過"],
+      ["너만이 상처를 낫게 해 Hurt me bad","只有你能治癒我的傷痛 儘管曾深深傷害我"],
+      ["You are just all I need","你仍是我所需的一切"]
+    ]
+  },
+  {
+    id:"fantasy", kind:"Webtoon Translation", title:"Fantasy Theme", zh:"奇幻類",
+    note:"Fantasy webtoon dialogue and in-world news narration — game-like item descriptions, character voice and broadcast register.",
+    rows:[
+      ["반사경 E급 이하의 공격에 한해, 빛 속성 마법을 시전자에게 되돌 림.","反射鏡\n僅限E級以下攻擊，能將光屬性魔法反彈給施法者。"],
+      ["이런 게 여기에...!","這裡居然有賣這個⋯!!"],
+      ["미개한 지구인들이 가치도 모르고 헐값에 내놓은 거구나!","我看這些落後的地球人是不懂得它的價值，才會開這種白菜價吧！"],
+      ["오늘헛걸음했다고 생각한 거 취소!!","還以為今天要白跑一趟了!!"],
+      ["다음소식입니다.","為您播報下一則消息，"],
+      ["오늘 18시경, 백화점과 상가 등을 돌며 절도를 반복하던 20대 각성자가 붙잡혔습니다.","今天下午六點左右，一名在百貨公司與商場間反覆行竊的二十多歲覺醒者被逮捕。"],
+      ["투명인간 절도 사건' 피의자 검거","「透明人竊盜案」嫌犯落網"],
+      ["경찰에 따르면, 이 각성자는 투명화 능력으로 범행하였으 며,","警方表示，這名覺醒者利用透明化能力進行犯案，"],
+      ["정확한 범행 동기나 공범 여부 등은 아직...","至於確切的犯案動機及是否有共犯，目前仍在…"]
+    ]
+  },
+  {
+    id:"mudang", kind:"Webtoon Translation", title:"Mudang Theme", zh:"武俠類",
+    note:"Historical martial-arts webtoon — sect hierarchy, archaic speech and inner monologue rendered in a fitting Chinese register.",
+    rows:[
+      ["진무를 제외한 대부분의 일대제자들은 나름 명가의 후손들 이다.","除了真武以外的一代弟子，大部分都是名門的後代。"],
+      ["연고도 없는 도동 출신인 진무가","光是和他們非親非故、道童出身的真武和他們同輩這一點，"],
+      ["자기들과 같은 항렬이라는 것만으로도 자존심이 상했을 터.","大概就已經讓他們自尊心受挫了。"],
+      ["하물며 검공을 변화시켜 진허를 때려눕히고,","而且我還將劍法加以改編後，打倒了真許，"],
+      ["십계를 어겼는데도 솜방망이 처벌만 받질 않나,","儘管違反了十誡，卻只受到了無關痛癢的懲罰，"],
+      ["육식까지 한시적으로 허용해?","甚至還暫時被允許吃肉。"],
+      ["오장육부가 뒤틀리는 기분이겠지!","他們現在肯定都氣炸了吧!"],
+      ["문득 그런 생각이 들었다네.","我突然有了這樣的想法。"],
+      ["우리가 오랫동안 지켜온 틀 안에 제자들을 가둔 탓에,","是不是因為我們將門徒禁錮在我們長久以來堅守的框架內，"],
+      ["재능 있는 아이들이 가진 능력을 제대로 펴지 못한 것은 아 니었을까?","有才華的孩子才沒能充分發揮出自己的能力呢?"],
+      ["나는 한번 변해볼 참일세.","我要試著做出改變。"],
+      ["십계의 하나인 육식의 금기를 해한 것은 그 첫걸음이 지.","解除十誡之一的禁絕肉食就是第一步。"]
+    ]
+  }
+];
+
+var PREVIEW = 6;
+var filtersEl = document.getElementById('filters');
+var listEl = document.getElementById('sampleList');
+
+function esc(s){
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>');
+}
+
+function render(filterId){
+  var html = '';
+  SAMPLES.forEach(function(cat){
+    if(filterId !== 'all' && cat.id !== filterId) return;
+    var expanded = filterId !== 'all';
+    html += '<article class="sample-card" data-cat="'+cat.id+'">'
+      + '<div class="sample-head"><span class="kind">'+esc(cat.kind)+'</span>'
+      + '<h3>'+esc(cat.title)+'<span class="zh">'+esc(cat.zh)+'</span></h3></div>'
+      + '<p class="sample-note">'+esc(cat.note)+'</p>'
+      + '<div class="col-heads" aria-hidden="true"><div>Korean 한국어</div><div>Traditional Chinese 繁體中文</div></div>';
+    cat.rows.forEach(function(r, i){
+      var hidden = (!expanded && i >= PREVIEW) ? ' hidden-row' : '';
+      html += '<div class="pair-row'+hidden+'"><div class="src ko" lang="ko">'+esc(r[0])+'</div>'
+            + '<div class="tgt" lang="zh-Hant">'+esc(r[1])+'</div></div>';
+    });
+    if(cat.rows.length > PREVIEW){
+      html += '<div class="sample-foot">'
+        + '<button type="button" class="toggle-btn" data-toggle="'+cat.id+'" aria-expanded="'+expanded+'">'
+        + (expanded ? 'Show fewer lines' : 'Show all '+cat.rows.length+' lines') + '</button>'
+        + '<span class="row-count">'+cat.rows.length+' lines · Korean → Traditional Chinese</span></div>';
+    }
+    html += '</article>';
+  });
+  listEl.innerHTML = html;
+}
+
+var SHORT = {entertainment:'Entertainment 綜藝', culture:'Art & Culture 文化', cooking:'Cooking 料理',
+  medicine:'Aesthetic 醫美', mv:'M/V Lyrics 歌詞', fantasy:'Fantasy 奇幻', mudang:'Mudang 武俠'};
+var filterDefs = [{id:'all', label:'All 全部'}].concat(SAMPLES.map(function(c){
+  return {id:c.id, label:SHORT[c.id] || c.title};
+}));
+filterDefs.forEach(function(f, i){
+  var b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'chip';
+  b.textContent = f.label;
+  b.setAttribute('aria-pressed', i === 0 ? 'true' : 'false');
+  b.addEventListener('click', function(){
+    var chips = filtersEl.querySelectorAll('.chip');
+    for(var j=0;j<chips.length;j++) chips[j].setAttribute('aria-pressed','false');
+    b.setAttribute('aria-pressed','true');
+    render(f.id);
+  });
+  filtersEl.appendChild(b);
+});
+
+listEl.addEventListener('click', function(e){
+  var btn = e.target.closest ? e.target.closest('[data-toggle]') : null;
+  if(!btn) return;
+  var card = btn.closest('.sample-card');
+  var rows = card.querySelectorAll('.pair-row');
+  var isExpanded = btn.getAttribute('aria-expanded') === 'true';
+  rows.forEach(function(row, i){
+    if(i >= PREVIEW) row.classList.toggle('hidden-row', isExpanded);
+  });
+  btn.setAttribute('aria-expanded', isExpanded ? 'false' : 'true');
+  btn.textContent = isExpanded ? 'Show all ' + rows.length + ' lines' : 'Show fewer lines';
+});
+
+render('all');
+
+document.getElementById('copyEmail').addEventListener('click', function(){
+  var msg = document.getElementById('copyMsg');
+  function done(){ msg.textContent = 'Copied ✓'; setTimeout(function(){ msg.textContent=''; }, 2500); }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText('eiraurmp17@gmail.com').then(done, function(){ msg.textContent='eiraurmp17@gmail.com'; });
+  } else {
+    msg.textContent = 'eiraurmp17@gmail.com';
+  }
+});
+</script>
+</body>
+</html>
